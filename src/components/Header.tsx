@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router';
-import { FiGithub, FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
+import { FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
 import { pages, profile } from '../data/portfolio';
 import ResumeMenu from './ResumeMenu';
 
@@ -39,9 +39,6 @@ export default function Header() {
           {links}
         </nav>
         <div className="flex gap-2">
-          <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="btn btn-secondary w-11 !px-0">
-            <FiGithub size={18} />
-          </a>
           <ResumeMenu />
           <button
             type="button"

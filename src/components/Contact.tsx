@@ -8,8 +8,15 @@ import Section from './Section';
 function sendMessage(e: FormEvent<HTMLFormElement>) {
   e.preventDefault();
   const data = new FormData(e.currentTarget);
-  const subject = encodeURIComponent(`Portfolio message from ${data.get('name')}`);
-  const body = encodeURIComponent(`${data.get('message')}\n\nFrom: ${data.get('name')} (${data.get('email')})`);
+  const field = (key: string) => String(data.get(key) ?? '').trim();
+  const name = field('name');
+  const message = field('message');
+  // Add a greeting only when the visitor has not written their own.
+  const greeting = /^(hi|hello|hey|dear|good (morning|afternoon|evening))\b/i.test(message) ? [] : [`Hello ${profile.name.split(' ')[0]},`, ''];
+  const letter = [...greeting, message, '', 'Best regards,', name, field('email'), '', '--', 'Sent from your portfolio contact form'];
+  const subject = encodeURIComponent(`${field('subject') || 'Portfolio enquiry'} | ${name}`);
+  // Mail apps expect CRLF line breaks.
+  const body = encodeURIComponent(letter.join('\n').replace(/\r?\n/g, '\r\n'));
   const via = (e.nativeEvent as SubmitEvent).submitter?.getAttribute('value');
   if (via === 'gmail') {
     window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}&su=${subject}&body=${body}`, '_blank', 'noopener,noreferrer');
@@ -41,8 +48,12 @@ export default function Contact() {
             </label>
           </div>
           <label className="block text-sm font-medium">
+            Subject <span className="font-normal text-muted">(optional)</span>
+            <input name="subject" placeholder="Job opportunity, internship, collaboration" className="field mt-1.5" />
+          </label>
+          <label className="block text-sm font-medium">
             Message
-            <textarea name="message" required rows={6} className="field mt-1.5 resize-y" />
+            <textarea name="message" required rows={5} className="field mt-1.5 resize-y" />
           </label>
           <div className="grid gap-3 sm:grid-cols-2">
             <button type="submit" value="app" className="btn btn-primary w-full">
