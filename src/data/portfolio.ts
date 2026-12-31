@@ -61,7 +61,7 @@ export const projects: Project[] = [
   {
     title: 'MyDocReader',
     slug: 'mydocreader',
-    tags: ['SDE', 'AI/ML'],
+    tags: ['SDE'],
     featured: true,
     flow: ['Load a PDF, Word or text file', 'Create embeddings in the browser', 'Search for relevant passages', 'Generate a cited answer with an LLM'],
     kind: 'Personal project',
@@ -78,7 +78,7 @@ export const projects: Project[] = [
   {
     title: 'NewsVerify',
     slug: 'newsverify',
-    tags: ['SDE', 'AI/ML'],
+    tags: ['AI/ML'],
     flow: ['Submit a claim', 'Retrieve matches with FAISS and SQLite', 'Score confidence, with web fallback', 'Return structured sources'],
     kind: 'Personal project',
     description:
