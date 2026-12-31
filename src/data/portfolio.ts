@@ -44,6 +44,7 @@ export const projects: Project[] = [
     title: 'ORBIT-X',
     slug: 'orbit-x',
     tags: ['AI/ML'],
+    featured: true,
     flow: ['Choose an area and two dates', 'Search Sentinel-2 and Landsat imagery', 'Run a background analysis job', 'Map the land changes'],
     kind: 'Team capstone',
     description:
@@ -62,7 +63,6 @@ export const projects: Project[] = [
     title: 'MyDocReader',
     slug: 'mydocreader',
     tags: ['AI/ML'],
-    featured: true,
     flow: ['Load a PDF, Word or text file', 'Create embeddings in the browser', 'Search for relevant passages', 'Generate a cited answer with an LLM'],
     kind: 'Personal project',
     description:

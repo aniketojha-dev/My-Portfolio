@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { FiClock } from 'react-icons/fi';
 import { experience } from '../data/portfolio';
 import CertModal, { type Viewing } from './CertModal';
 import Section from './Section';
@@ -22,6 +23,12 @@ export default function Experience() {
                   <img src={job.certificate} alt="" loading="lazy" className="h-full w-full object-contain p-2" />
                   <span className="sr-only">View {job.role} certificate</span>
                 </button>
+              )}
+              {!job.certificate && job.period.endsWith('Present') && (
+                <div className="mt-3 flex h-32 w-full max-w-60 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line p-3 text-center text-[13px] text-muted">
+                  <FiClock aria-hidden size={22} className="text-accent" />
+                  Ongoing. Certificate on completion.
+                </div>
               )}
             </div>
             <div className="md:col-span-3">
