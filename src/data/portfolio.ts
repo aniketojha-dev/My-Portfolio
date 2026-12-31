@@ -61,7 +61,7 @@ export const projects: Project[] = [
   {
     title: 'MyDocReader',
     slug: 'mydocreader',
-    tags: ['SDE'],
+    tags: ['AI/ML'],
     featured: true,
     flow: ['Load a PDF, Word or text file', 'Create embeddings in the browser', 'Search for relevant passages', 'Generate a cited answer with an LLM'],
     kind: 'Personal project',
