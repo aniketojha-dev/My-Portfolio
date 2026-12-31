@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://my-portfolio-drab-tau-19.vercel.app/sitemap.xml

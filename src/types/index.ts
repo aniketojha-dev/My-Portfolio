@@ -1,39 +1,44 @@
-import type { IconType } from 'react-icons';
-
-export interface NavItem {
-  id: string;
-  label: string;
-}
-
-export interface Skill {
-  name: string;
-  icon: IconType;
-  color: string;
-}
-
-export interface SkillCategory {
-  title: string;
-  skills: Skill[];
-}
-
-export interface ProjectFeature {
-  text: string;
-}
+export type ProjectTag = 'SDE' | 'AI/ML';
 
 export interface Project {
   title: string;
+  slug: string;
+  kind: string;
+  tags: ProjectTag[];
+  featured?: boolean;
+  /** Steps of the data flow, shown on the project page. */
+  flow: string[];
   description: string;
-  features: ProjectFeature[];
+  highlights: string[];
   tech: string[];
-  gradient: string;
   github: string;
-  demo: string;
-  tag?: string;
+  demo?: string;
+  demoNote?: string;
 }
 
-export interface SocialLink {
-  name: string;
-  icon: IconType;
-  url: string;
-  label: string;
+export interface Experience {
+  role: string;
+  company: string;
+  period: string;
+  points: string[];
+  certificate?: string;
+}
+
+export interface SkillGroup {
+  title: string;
+  items: string[];
+}
+
+export interface Certification {
+  title: string;
+  issuer: string;
+  image?: string;
+}
+
+export interface Resume {
+  id: 'general' | 'sde' | 'aiml';
+  title: string;
+  detail: string;
+  /** Path to the PDF. Leave out until the file exists. */
+  file?: string;
 }

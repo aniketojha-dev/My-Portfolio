@@ -1,120 +1,39 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { FiBriefcase, FiCalendar, FiExternalLink } from 'react-icons/fi';
-import CertModal from './CertModal';
-
-const experiences = [
-  {
-    company: 'AWS Academy + AICTE + EduSkills',
-    role: 'AI/ML Virtual Intern',
-    period: '2025',
-    points: [
-      'Completed a virtual internship focused on AI/ML fundamentals through the AWS Academy platform',
-      'Built and deployed machine learning models using Amazon SageMaker and AWS services',
-      'Worked on real-world projects involving data preprocessing, model training, and evaluation',
-      'Gained hands-on experience with cloud-based AI/ML workflows and MLOps best practices',
-    ],
-    tech: ['Python', 'AWS SageMaker', 'AWS Lambda', 'S3', 'Machine Learning'],
-    certificate: '/certificates/AI-ML Internship.png',
-  },
-  {
-    company: 'ServiceNow',
-    role: 'Virtual Intern',
-    period: '2026',
-    points: [
-      'Completed ServiceNow Virtual Internship program covering platform fundamentals and application development',
-      'Learned to build and configure workflows, UI policies, and business rules on the ServiceNow platform',
-      'Developed skills in incident management, service catalog, and IT service management (ITSM) processes',
-      'Earned certification for successful completion of the virtual internship program',
-    ],
-    tech: ['ServiceNow Platform', 'JavaScript', 'ITSM', 'Workflow Automation'],
-    certificate: '/certificates/ServiceNow Internship.png',
-  },
-];
+import { experience } from '../data/portfolio';
+import CertModal, { type Viewing } from './CertModal';
+import Section from './Section';
 
 export default function Experience() {
-  const [viewingCert, setViewingCert] = useState<{ image: string; title: string } | null>(null);
+  const [viewing, setViewing] = useState<Viewing | null>(null);
 
   return (
-    <>
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.05 }}>
-        <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary-light">Experience</span>
-        <p className="mt-2 text-sm text-gray-500">Professional internships and industry exposure</p>
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.1 }}
-        className="mt-6 space-y-6"
-      >
-        {experiences.map((exp, idx) => (
-          <motion.div
-            key={exp.role + idx}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.2 + idx * 0.1 }}
-            className="group rounded-xl border border-white/5 bg-card p-6 transition-all hover:border-primary/20 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-0.5"
-          >
-            <div className="flex flex-col gap-5 sm:flex-row">
-              <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary/10 to-secondary/10 sm:flex">
-                <FiBriefcase className="text-primary-light" size={20} />
-              </div>
-              <div className="flex-1 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 className="text-base font-bold text-white">{exp.role}</h3>
-                    <p className="text-sm text-gray-400">{exp.company}</p>
-                  </div>
-                  <span className="flex items-center gap-1 rounded-md bg-primary/10 px-3 py-1 text-xs font-medium text-primary-light">
-                    <FiCalendar size={12} /> {exp.period}
-                  </span>
-                </div>
-
-                <ul className="space-y-2">
-                  {exp.points.map((point, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-gray-400">
-                      <span className="mt-1.5 block h-1.5 w-1.5 shrink-0 rounded-full bg-primary-light" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="flex flex-wrap gap-2">
-                  {exp.tech.map((t) => (
-                    <span key={t} className="rounded-md bg-surface px-2.5 py-0.5 text-xs font-medium text-gray-300 transition-all hover:bg-primary/10 hover:text-primary-light">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <button
-                onClick={() => setViewingCert({ image: exp.certificate, title: `${exp.role} — ${exp.company}` })}
-                className="group/cert relative flex shrink-0 flex-col items-center overflow-hidden rounded-lg border border-white/5 bg-surface transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
-              >
-                <div className="flex h-24 w-36 items-center justify-center p-2 sm:h-28 sm:w-44">
-                  <img
-                    src={exp.certificate}
-                    alt="Certificate"
-                    className="h-full w-full object-contain opacity-70 transition-all group-hover/cert:opacity-100 group-hover/cert:scale-105"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).style.display = 'none';
-                    }}
-                  />
-                </div>
-                <div className="flex w-full items-center justify-center gap-1 border-t border-white/5 py-1.5 text-xs font-medium text-primary-light">
-                  <FiExternalLink size={11} />
-                  Certificate
-                </div>
-              </button>
+    <Section id="experience" title="Experience" intro="Internships and industry work.">
+      <ol className="space-y-4">
+        {experience.map((job, i) => (
+          <li key={job.role} className={`card grid gap-2 md:grid-cols-4 md:gap-6 ${i === 0 ? 'border-accent/60' : ''}`}>
+            <p className="text-sm font-medium text-muted">{job.period}</p>
+            <div className="md:col-span-3">
+              <h2 className="font-display text-lg font-bold">{job.role}</h2>
+              <p className="text-sm text-muted">{job.company}</p>
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-accent">
+                {job.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              {job.certificate && (
+                <button
+                  type="button"
+                  onClick={() => setViewing({ title: job.role, image: job.certificate! })}
+                  className="mt-2 min-h-11 text-sm font-semibold text-accent hover:underline"
+                >
+                  View certificate
+                </button>
+              )}
             </div>
-          </motion.div>
+          </li>
         ))}
-      </motion.div>
-
-      {viewingCert && (
-        <CertModal image={viewingCert.image} title={viewingCert.title} onClose={() => setViewingCert(null)} />
-      )}
-    </>
+      </ol>
+      {viewing && <CertModal viewing={viewing} onClose={() => setViewing(null)} />}
+    </Section>
   );
 }
