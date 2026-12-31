@@ -43,7 +43,7 @@ export const projects: Project[] = [
   {
     title: 'ORBIT-X',
     slug: 'orbit-x',
-    tags: ['SDE'],
+    tags: ['AI/ML'],
     flow: ['Choose an area and two dates', 'Search Sentinel-2 and Landsat imagery', 'Run a background analysis job', 'Map the land changes'],
     kind: 'Team capstone',
     description:
