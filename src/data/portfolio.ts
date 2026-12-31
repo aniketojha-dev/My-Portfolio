@@ -148,7 +148,7 @@ export const education = [
 ];
 
 export const certifications: Certification[] = [
-  { title: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services' },
+  { title: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services', image: '/certificates/AWS Cloud Practitioner.png' },
   { title: 'MongoDB Associate Developer', issuer: 'MongoDB', image: '/certificates/MongoDB Certificate.png' },
   { title: 'Certified Ethical Hacker (CEH)', issuer: 'EC-Council', image: '/certificates/CEH Certificate.png' },
   { title: 'Advanced Automation Professional', issuer: 'Automation Anywhere', image: '/certificates/Automation Anywhere.png' },
