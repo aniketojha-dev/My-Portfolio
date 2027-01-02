@@ -3,7 +3,8 @@ import { profile, stats } from '../data/portfolio';
 
 export default function Hero() {
   return (
-    <div className="py-6 lg:py-14">
+    <div className="py-6 lg:my-auto lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-center lg:gap-14 lg:py-10">
+      <div>
       <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[13px] font-medium text-ok">
         <span className="h-2 w-2 rounded-full bg-ok" /> Open to full-time roles and internships
       </p>
@@ -16,10 +17,11 @@ export default function Hero() {
       <p className="mt-3 flex items-center gap-2 text-muted">
         <FiMapPin aria-hidden /> {profile.location}
       </p>
+      </div>
 
-      <section aria-labelledby="highlights-title" className="mt-5 border-t border-line pt-4 lg:mt-10 lg:pt-8">
+      <section aria-labelledby="highlights-title" className="mt-5 border-t border-line pt-4 lg:mt-0 lg:border-0 lg:pt-0">
         <h2 id="highlights-title" className="font-display font-bold">Professional highlights</h2>
-        <dl className="mt-4 grid grid-cols-2 gap-5 rounded-2xl border border-line bg-surface p-4 lg:grid-cols-4 lg:p-6">
+        <dl className="mt-4 grid grid-cols-2 gap-5 rounded-2xl border border-line bg-surface p-4 lg:gap-8 lg:p-8">
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col-reverse justify-end">
               <dt className="mt-1 text-[13px] text-muted">{s.label}</dt>

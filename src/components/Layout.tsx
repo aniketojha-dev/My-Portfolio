@@ -20,10 +20,10 @@ export default function Layout() {
         Skip to content
       </a>
       <Header />
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 lg:px-8">
+      <main id="main" className="mx-auto w-full max-w-7xl flex flex-1 flex-col px-5 lg:px-8">
         <Outlet />
       </main>
-      <footer className="px-5 py-2 text-center lg:py-5 text-sm text-muted">
+      <footer className="px-5 py-2 text-center lg:py-3 text-sm text-muted">
         © {new Date().getFullYear()} {profile.name}
       </footer>
       <ScrollRestoration />

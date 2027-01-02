@@ -36,7 +36,7 @@ export default function Contact() {
   return (
     <Section id="contact" title="Get in touch" intro="Open to full-time roles and internships. Send a message or reach me directly.">
       <div className="grid gap-4 lg:grid-cols-5">
-        <form onSubmit={sendMessage} className="card space-y-4 lg:col-span-3">
+        <form onSubmit={sendMessage} className="card space-y-4 lg:col-span-3 lg:space-y-3 lg:!p-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-sm font-medium">
               Name
@@ -53,7 +53,7 @@ export default function Contact() {
           </label>
           <label className="block text-sm font-medium">
             Message
-            <textarea name="message" required rows={5} className="field mt-1.5 resize-y" />
+            <textarea name="message" required rows={4} className="field mt-1.5 resize-y" />
           </label>
           <div className="grid gap-3 sm:grid-cols-2">
             <button type="submit" value="app" className="btn btn-primary w-full">
@@ -65,7 +65,7 @@ export default function Contact() {
           </div>
           <p className="text-[13px] text-muted">Your message opens as a draft. Press send there to deliver it.</p>
         </form>
-        <div className="card flex flex-col lg:col-span-2">
+        <div className="card flex flex-col lg:col-span-2 lg:!p-5">
           <p className="text-sm text-muted">Email</p>
           <a href={`mailto:${profile.email}`} className="mt-1 block break-all font-semibold hover:text-accent">
             {profile.email}

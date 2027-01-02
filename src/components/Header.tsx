@@ -30,7 +30,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-5 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-5 lg:px-8">
         <p className="flex min-h-11 items-center gap-2 font-display text-lg font-bold">
           <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-sm text-on-accent">AO</span>
           <span className="sr-only min-[420px]:not-sr-only">{profile.name}</span>
@@ -60,7 +60,7 @@ export default function Header() {
           </button>
         </div>
       </div>
-      <nav aria-label="Main" className="mx-auto hidden max-w-6xl gap-1 border-t border-line px-2 py-1 sm:flex lg:hidden">
+      <nav aria-label="Main" className="mx-auto hidden max-w-7xl gap-1 border-t border-line px-2 py-1 sm:flex lg:hidden">
         {links}
       </nav>
       {open && (

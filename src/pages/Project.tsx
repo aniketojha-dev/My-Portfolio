@@ -16,7 +16,7 @@ export default function Project() {
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
   return (
-    <article className="py-16">
+    <article className="py-10 lg:py-6">
       <Link to="/projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline">
         <FiArrowLeft aria-hidden /> All projects
       </Link>
@@ -35,7 +35,7 @@ export default function Project() {
       </div>
       {project.demoNote && <p className="mt-3 text-[13px] text-muted">{project.demoNote}</p>}
 
-      <h2 className="mt-14 font-display text-2xl font-bold">How it works</h2>
+      <h2 className="mt-8 font-display text-2xl font-bold">How it works</h2>
       <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {project.flow.map((step, i) => (
           <li key={step} className="card">
@@ -45,21 +45,21 @@ export default function Project() {
         ))}
       </ol>
 
-      <h2 className="mt-14 font-display text-2xl font-bold">Engineering highlights</h2>
+      <h2 className="mt-8 font-display text-2xl font-bold">Engineering highlights</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-accent">
         {project.highlights.map((h) => (
           <li key={h}>{h}</li>
         ))}
       </ul>
 
-      <h2 className="mt-14 font-display text-2xl font-bold">Tech stack</h2>
+      <h2 className="mt-8 font-display text-2xl font-bold">Tech stack</h2>
       <ul className="mt-4 flex flex-wrap gap-2">
         {project.tech.map((t) => (
           <li key={t} className="chip">{t}</li>
         ))}
       </ul>
 
-      <p className="mt-14 border-t border-line pt-6 text-sm text-muted">
+      <p className="mt-8 border-t border-line pt-6 text-sm text-muted">
         Next project:{' '}
         <Link to={`/projects/${next.slug}`} className="font-semibold text-accent hover:underline">
           {next.title}

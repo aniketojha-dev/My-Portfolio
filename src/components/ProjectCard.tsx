@@ -4,17 +4,9 @@ import type { Project } from '../types';
 
 // The title link is stretched over the card, so the whole card opens the case study.
 // Demo and source links sit above it (z-10) and stay separately clickable.
-export default function ProjectCard({ project: p, wide }: { project: Project; wide?: boolean }) {
+export default function ProjectCard({ project: p }: { project: Project }) {
   return (
-    <article className={`card relative flex flex-col gap-5 ${wide ? 'lg:col-span-2 lg:grid lg:grid-cols-2 lg:gap-8 lg:p-8' : ''}`}>
-      <ol aria-label="How it works" className={`flex flex-col justify-center gap-2 rounded-xl bg-raised p-4 ${wide ? 'lg:order-2' : ''}`}>
-        {p.flow.map((step, i) => (
-          <li key={step} className="flex items-center gap-3 text-[13px]">
-            <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface font-semibold text-accent">{i + 1}</span>
-            {step}
-          </li>
-        ))}
-      </ol>
+    <article className="card relative flex flex-col">
       <div className="flex flex-1 flex-col">
         <p className="text-[13px] font-semibold text-accent">{p.kind}</p>
         <h2 className="mt-1 font-display text-2xl font-bold">

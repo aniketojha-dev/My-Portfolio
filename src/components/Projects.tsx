@@ -31,9 +31,9 @@ export default function Projects() {
           ))}
         </div>
       )}
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((p) => (
-          <ProjectCard key={p.slug} project={p} wide={p.featured} />
+          <ProjectCard key={p.slug} project={p} />
         ))}
       </div>
     </Section>
