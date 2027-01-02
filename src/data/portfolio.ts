@@ -43,6 +43,7 @@ export const projects: Project[] = [
   {
     title: 'ORBIT-X',
     slug: 'orbit-x',
+    screenshot: { src: '/projects/orbit-x.jpg', alt: 'ORBIT-X change map of the Navi Mumbai airport site, with changed regions highlighted' },
     tags: ['AI/ML'],
     featured: true,
     flow: ['Choose an area and two dates', 'Search Sentinel-2 and Landsat imagery', 'Run a background analysis job', 'Map the land changes'],
@@ -62,6 +63,7 @@ export const projects: Project[] = [
   {
     title: 'MyDocReader',
     slug: 'mydocreader',
+    screenshot: { src: '/projects/mydocreader.jpg', alt: 'MyDocReader home page showing an answer with two cited sources' },
     tags: ['AI/ML'],
     flow: ['Load a PDF, Word or text file', 'Create embeddings in the browser', 'Search for relevant passages', 'Generate a cited answer with an LLM'],
     kind: 'Personal project',
@@ -78,6 +80,7 @@ export const projects: Project[] = [
   {
     title: 'NewsVerify',
     slug: 'newsverify',
+    screenshot: { src: '/projects/newsverify.jpg', alt: 'NewsVerify result marked verified, with 90% confidence and three sources' },
     tags: ['AI/ML'],
     flow: ['Submit a claim', 'Retrieve matches with FAISS and SQLite', 'Score confidence, with web fallback', 'Return structured sources'],
     kind: 'Personal project',

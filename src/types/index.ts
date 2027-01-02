@@ -14,6 +14,8 @@ export interface Project {
   github: string;
   demo?: string;
   demoNote?: string;
+  /** 16:9 screenshot of the running app, shown on the project card. */
+  screenshot?: { src: string; alt: string };
 }
 
 export interface Experience {

@@ -11,7 +11,7 @@ interface Props {
 
 export default function Section({ id, title, intro, level: Heading = 'h1', children }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="py-10 lg:py-6">
+    <section id={id} aria-labelledby={`${id}-title`} className="py-10 lg:py-5">
       <div className="lg:flex lg:items-baseline lg:gap-4">
         <Heading id={`${id}-title`} className="font-display text-3xl font-bold tracking-tight">
           {title}

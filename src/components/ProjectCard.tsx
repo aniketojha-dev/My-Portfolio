@@ -6,7 +6,10 @@ import type { Project } from '../types';
 // Demo and source links sit above it (z-10) and stay separately clickable.
 export default function ProjectCard({ project: p }: { project: Project }) {
   return (
-    <article className="card relative flex flex-col">
+    <article className="card relative flex flex-col !p-4">
+      {p.screenshot && (
+        <img src={p.screenshot.src} alt={p.screenshot.alt} width={960} height={540} className="mb-3 aspect-video w-full rounded-xl border border-line object-cover" />
+      )}
       <div className="flex flex-1 flex-col">
         <p className="text-[13px] font-semibold text-accent">{p.kind}</p>
         <h2 className="mt-1 font-display text-2xl font-bold">
@@ -20,7 +23,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
             <li key={t} className="chip">{t}</li>
           ))}
         </ul>
-        <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
+        <div className="mt-auto flex flex-wrap items-center gap-3 pt-4">
           <span aria-hidden className="mr-auto inline-flex items-center gap-2 text-sm font-semibold text-accent">
             Case study <FiArrowRight />
           </span>
